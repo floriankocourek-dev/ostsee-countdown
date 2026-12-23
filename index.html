@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Countdown zum Ostsee-Urlaub!</title>
+<meta name="claude:search" content="Ein Countdown bis zum 7. Januar 2027 für einen Ostsee-Urlaub auf Rügen. Die Seite zählt Tage, Stunden, Minuten und Sekunden live herunter. Illustriertes Küstenbild mit Kreidefelsen, Leuchtturm, Seebrücke, Möwen und Strandkorb. Auch: Urlaubs-Timer, Reise-Countdown.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0d3b4c;--red:#d5382f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#8fd3e0;color:var(--ink);font:700 17px/1.4 Sansita,"Trebuchet MS",sans-serif;overflow-x:clip}
+main{position:relative;height:100%;min-height:360px;overflow:hidden;text-align:center;padding:clamp(18px,5.5vh,60px) 16px 0}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+header,#timer,#done,.date{position:relative}
+h1{margin:0 auto;font-size:clamp(33px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.date{margin:8px 0 clamp(14px,3vh,28px);font-size:clamp(17px,2.2vw,21px)}
+#timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);max-width:620px;margin:auto}
+#timer div{background:#fff;border-radius:12px 12px 10px 10px;padding-bottom:10px;box-shadow:0 5px 0 #0d3b4c2e;overflow:hidden}
+/* gestreifte Markise wie am Strandkorb */
+#timer div::before{content:"";display:block;height:clamp(18px,3vh,26px);background:repeating-linear-gradient(90deg,var(--red) 0 12.5%,#fff 12.5% 25%);border-bottom:3px solid #0d3b4c1f}
+#timer b{display:block;font-size:clamp(38px,8vw,68px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+#timer span{display:block;font-size:clamp(14px,2vw,17px);line-height:1.2}
+#done{max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:20px;font-size:clamp(24px,4vw,34px);line-height:1.15}
+[hidden]{display:none!important}
+@media(max-height:480px){main{padding-top:12px}h1{font-size:28px}.date{margin:2px 0 8px;font-size:16px}#timer{max-width:440px}#timer b{font-size:34px}#timer div{padding-bottom:5px}#timer div::before{height:12px}}
+@media(prefers-reduced-motion:no-preference){
+.w1{animation:drift 9s ease-in-out infinite alternate}
+.w2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.gull{animation:bob 6s ease-in-out infinite alternate}
+.g2{animation-duration:8s}
+}
+@keyframes drift{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+@keyframes bob{from{transform:translate(-8px,7px)}to{transform:translate(12px,-7px)}}
+</style>
+</head>
+<body>
+<main>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rügens Küste mit Kreidefelsen, Leuchtturm, Seebrücke und Strandkorb">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fcbdc"/><stop offset="1" stop-color="#fdf0cf"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f8fa3"/><stop offset="1" stop-color="#6fd0c4"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7e2b0"/><stop offset="1" stop-color="#ecc983"/></linearGradient>
+<clipPath id="tower"><path d="M676 528 682 432h34l6 96z"/></clipPath>
+<clipPath id="hood"><path d="M846 790V716q0-34 34-34h66q34 0 34 34v74z"/></clipPath>
+</defs>
+<rect width="1600" height="605" fill="url(#sky)"/>
+<circle cx="1120" cy="500" r="54" fill="#fffaf0"/>
+<g fill="#fff" opacity=".75"><path d="M70 330q10-34 48-30 22-40 66-22 40-14 52 22 36-2 40 30z"/><path d="M1290 270q10-30 44-27 22-36 62-18 42-10 50 22 34 0 36 23z"/><path d="M930 470q8-20 32-18 18-22 44-10 26-4 32 14 22 0 24 14z"/></g>
+<!-- ferne Küste -->
+<path d="M560 605q80-50 190-46 90-20 170 6 80 8 130 40z" fill="#a9cfc6"/>
+<rect y="600" width="1600" height="300" fill="url(#sea)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".5"><g class="w1"><path d="M880 632h70M1010 652h110M1240 636h60M1450 660h90M760 672h70"/></g><g class="w2"><path d="M930 690h100M1130 684h70M1340 700h120M700 706h60M480 690h80"/></g></g>
+<!-- Seebrücke -->
+<g><g stroke="#5b4a42" stroke-width="7"><path d="M1130 640v44M1180 640v50M1230 640v56M1280 640v60M1330 640v62M1380 640v66M1430 640v70M1480 640v76M1530 640v82M1580 640v90"/></g><path d="M1105 628h495v16h-495z" fill="#8a6a55"/><path d="M1105 628h495v5h-495z" fill="#b48f72"/>
+<path d="M1190 560h210v68h-210z" fill="#fffdf6"/><path d="M1340 560h60v68h-60z" fill="#dce6e4"/>
+<path d="M1178 562 1206 526h178l28 36z" fill="#c8453b"/><path d="M1262 526v-34h66v34z" fill="#fffdf6"/><path d="M1252 494 1295 456 1338 494z" fill="#a8352d"/><path d="M1295 456v-24" stroke="#0d3b4c" stroke-width="4"/><path d="M1297 432h24l-7 7 7 7h-24z" fill="#1f8fa3"/>
+<g fill="#2b7285"><path d="M1204 582q9-14 18 0v26h-18zM1236 582q9-14 18 0v26h-18zM1317 582q9-14 18 0v26h-18zM1360 582q9-14 18 0v26h-18z"/><path d="M1282 628v-40q13-18 26 0v40zM1285 502h20v16h-20z"/></g></g>
+<!-- Kreidefelsen -->
+<path d="M0 480 60 470 130 482 200 474 290 492 360 486 430 506 500 502 560 520 620 516 690 526 746 526 770 548 778 590 800 624 812 668 0 700z" fill="#fffdf5"/>
+<g fill="#cfdedd"><path d="M96 480 130 482 160 560 146 620 176 690 90 694 110 600z"/><path d="M262 488 300 492 322 570 306 630 340 684 250 690 276 590z"/><path d="M428 506 470 504 486 580 476 630 508 676 420 680 444 600z"/><path d="M590 518 626 516 640 580 632 624 660 672 580 676 602 606z"/><path d="M738 526 746 526 770 548 778 590 800 624 812 668 742 670 756 610z"/></g>
+<path d="M200 520 214 580 204 640M380 530 392 590 384 640M540 545 550 600 544 650M694 556 704 604 698 650" fill="none" stroke="#e2e9e3" stroke-width="7" stroke-linecap="round"/>
+<!-- Buchenwald -->
+<path d="M0 420q26-26 54-8 24-26 56-4 30-20 58 6 34-18 58 10 36-10 56 18 34-8 54 18 34-6 52 20 34-2 48 18 34-2 46 18 40-6 56 10l110 2q48-4 96 0 22 4 26 18-40 4-70-4-40 12-76 0-34 16-62 2-32 14-62-4-34 14-62-6-34 12-64-8-36 12-66-10-38 10-66-8-40 12-70-6-38 12-70-4-40 10-72 2z" fill="#3f8a4d"/>
+<path d="M0 446q30-20 58-2 32-18 64 2 34-14 62 8 36-10 62 12 36-8 60 14 36-4 58 16 34-4 54 14 40-6 62 14l-20 8q-34 12-62-6-34 12-64-8-36 12-66-10-38 10-66-8-40 12-70-6-38 12-70-4-40 10-72 2z" fill="#2c6d40"/>
+<!-- Leuchtturm -->
+<path d="M676 528 682 432h34l6 96z" fill="#fffdf6"/><g clip-path="url(#tower)"><path d="M670 450h60v20h-60zM670 490h60v20h-60z" fill="#d5382f"/><path d="M706 425h24v110h-24z" fill="#0d3b4c" opacity=".16"/></g>
+<path d="M676 426h46v7h-46z" fill="#0d3b4c"/><path d="M686 406h26v20h-26z" fill="#ffe08a"/><path d="M699 406v20" stroke="#0d3b4c" stroke-width="3"/><path d="M681 407q18-22 36 0z" fill="#d5382f"/>
+<!-- Strand -->
+<path d="M0 716q240-46 520-20 250 24 480 34 320 14 600-22v192H0z" fill="#fff" opacity=".75"/>
+<path d="M0 732q240-46 520-20 250 24 480 34 320 14 600-22v176H0z" fill="url(#sand)"/>
+<g fill="#cfa765"><ellipse cx="330" cy="800" rx="26" ry="5"/><ellipse cx="1190" cy="850" rx="34" ry="5"/><ellipse cx="640" cy="862" rx="24" ry="4"/><ellipse cx="1420" cy="790" rx="26" ry="4"/></g>
+<g fill="#fffdf5"><path d="M700 846q4-18 18-18t18 18q-18 10-36 0z"/><ellipse cx="764" cy="858" rx="13" ry="7"/><ellipse cx="1096" cy="800" rx="15" ry="8"/></g><path d="M718 830v18M710 832l2 16M726 832l-2 16" stroke="#e0b9a0" stroke-width="2"/>
+<!-- Strandhafer -->
+<g fill="none" stroke="#5d8a4a" stroke-width="5" stroke-linecap="round"><path d="M610 830q-6-46-34-62M614 830q0-52-8-78M618 830q6-44 28-64M624 830q14-28 38-34M602 830q-14-26-36-30"/><path d="M1330 880q-6-46-34-62M1334 880q0-52-8-78M1338 880q6-44 28-64M210 870q-6-46-34-62M214 870q0-52-8-78M218 870q6-44 28-64"/></g>
+<!-- Strandkorb -->
+<path d="M850 862h190l-50-26H850z" fill="#cfa765"/>
+<path d="M838 790V712q0-40 40-40h70q40 0 40 40v78z" fill="#c98f4e"/>
+<g clip-path="url(#hood)"><path d="M840 680h150v115H840z" fill="#fffdf6"/><path d="M846 680h15v115h-15zM876 680h15v115h-15zM906 680h15v115h-15zM936 680h15v115h-15zM966 680h15v115h-15z" fill="#1f8fa3"/><path d="M840 680h150v26H840z" fill="#0d3b4c" opacity=".22"/></g>
+<path d="M830 772h166v80q0 8-8 8H838q-8 0-8-8z" fill="#dba765"/><path d="M850 772h126v22H850z" fill="#fffdf6"/><path d="M866 772h16v22h-16zM898 772h16v22h-16zM930 772h16v22h-16zM960 772h16v22h-16z" fill="#1f8fa3"/>
+<path d="M830 812h166M830 830h166M830 846h166M862 796v64M896 796v64M930 796v64M964 796v64" stroke="#b67c3c" stroke-width="3"/><path d="M824 764h28v14h-28zM974 764h28v14h-28z" fill="#8f5d2b"/>
+<!-- Möwen -->
+<g fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="gull" d="M826 520q20-24 38-2 16-24 40-6"/><path class="gull g2" d="M936 562q14-18 28-2 12-16 30-4" stroke-width="5"/><path class="gull g2" d="M1450 400q22-26 42-2 18-26 44-6"/></g>
+</svg>
+<header><h1>Countdown zum Ostsee-Urlaub!</h1></header>
+<p class="date">Donnerstag, 7. Januar 2027 auf Rügen</p>
+<div id="timer" role="timer">
+<div><b id="d">–</b><span>Tage</span></div><div><b id="h">–</b><span>Stunden</span></div><div><b id="m">–</b><span>Minuten</span></div><div><b id="s">–</b><span>Sekunden</span></div>
+</div>
+<p id="done" hidden>Es ist so weit: Ab an die Ostsee!</p>
+</main>
+<script>
+{
+// 7. Januar 2027, 0:00 Uhr deutscher Zeit
+const end=Date.parse('2027-01-07T00:00:00+01:00'),$=i=>document.getElementById(i);
+const unit={d:['Tag','Tage'],h:['Stunde','Stunden'],m:['Minute','Minuten'],s:['Sekunde','Sekunden']};
+const tick=()=>{
+  const left=end-Date.now(),over=left<=0;
+  $('timer').hidden=over;$('done').hidden=!over;
+  if(over)return;
+  const t=Math.ceil(left/1000),v={d:Math.floor(t/86400),h:Math.floor(t/3600)%24,m:Math.floor(t/60)%60,s:t%60};
+  for(const k in v){$(k).textContent=k==='d'?v[k]:String(v[k]).padStart(2,'0');$(k).nextElementSibling.textContent=unit[k][v[k]===1?0:1]}
+  setTimeout(tick,left%1000||1000);
+};
+tick();
+}
+</script>
+</body>
+</html>
