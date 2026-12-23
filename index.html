@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Countdown zum Ostsee-Urlaub!</title>
-<meta name="claude:search" content="Ein Countdown bis zum 7. Januar 2027 für einen Ostsee-Urlaub auf Rügen. Die Seite zählt Tage, Stunden, Minuten und Sekunden live herunter. Illustriertes Küstenbild mit Kreidefelsen, Leuchtturm, Seebrücke, Möwen und Strandkorb. Auch: Urlaubs-Timer, Reise-Countdown.">
+<meta name="claude:search" content="Ein Countdown bis zum Ende des 7. Januar 2027: Bis dahin soll feststehen, wann der Ostsee-Urlaub auf Rügen stattfindet, danach wird gebucht. Die Seite zählt Tage, Stunden, Minuten und Sekunden live herunter. Illustriertes Küstenbild mit Kreidefelsen, Leuchtturm, Seebrücke, Möwen und Strandkorb. Auch: Urlaubs-Timer, Entscheidungsfrist.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&display=swap">
@@ -12,20 +12,21 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#8fd3e0;color:var(--ink);font:700 17px/1.4 Sansita,"Trebuchet MS",sans-serif;overflow-x:clip}
-main{position:relative;height:100%;min-height:360px;overflow:hidden;text-align:center;padding:clamp(18px,5.5vh,60px) 16px 0}
+main{position:relative;height:100%;min-height:360px;overflow:hidden;text-align:center;padding:clamp(14px,3.6vh,48px) 16px 0}
 #scene{position:absolute;inset:0;width:100%;height:100%}
-header,#timer,#done,.date{position:relative}
+header,#timer,#done,.ask,.date{position:relative}
 h1{margin:0 auto;font-size:clamp(33px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
-.date{margin:8px 0 clamp(14px,3vh,28px);font-size:clamp(17px,2.2vw,21px)}
+.ask{margin:8px 0 0;font-size:clamp(19px,2.6vw,26px);line-height:1.2}
+.date{margin:4px auto clamp(12px,2.4vh,24px);font-size:clamp(16px,1.8vw,19px);line-height:1.3;text-wrap:balance}
 #timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);max-width:620px;margin:auto}
 #timer div{background:#fff;border-radius:12px 12px 10px 10px;padding-bottom:10px;box-shadow:0 5px 0 #0d3b4c2e;overflow:hidden}
 /* gestreifte Markise wie am Strandkorb */
 #timer div::before{content:"";display:block;height:clamp(18px,3vh,26px);background:repeating-linear-gradient(90deg,var(--red) 0 12.5%,#fff 12.5% 25%);border-bottom:3px solid #0d3b4c1f}
 #timer b{display:block;font-size:clamp(38px,8vw,68px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
 #timer span{display:block;font-size:clamp(14px,2vw,17px);line-height:1.2}
-#done{max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:20px;font-size:clamp(24px,4vw,34px);line-height:1.15}
+#done{max-width:520px;margin:18px auto;background:#fff;border-radius:12px;padding:20px;font-size:clamp(24px,4vw,34px);line-height:1.15}
 [hidden]{display:none!important}
-@media(max-height:480px){main{padding-top:12px}h1{font-size:28px}.date{margin:2px 0 8px;font-size:16px}#timer{max-width:440px}#timer b{font-size:34px}#timer div{padding-bottom:5px}#timer div::before{height:12px}}
+@media(max-height:480px){main{padding-top:12px}h1{font-size:28px}.ask{margin-top:2px;font-size:17px}.date{margin:0 0 8px;font-size:15px}#timer{max-width:440px}#timer b{font-size:34px}#timer div{padding-bottom:5px}#timer div::before{height:12px}}
 @media(prefers-reduced-motion:no-preference){
 .w1{animation:drift 9s ease-in-out infinite alternate}
 .w2{animation:drift 13s ease-in-out infinite alternate-reverse}
@@ -85,20 +86,21 @@ h1{margin:0 auto;font-size:clamp(33px,5.4vw,52px);line-height:1.05;font-weight:8
 <g fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="gull" d="M826 520q20-24 38-2 16-24 40-6"/><path class="gull g2" d="M936 562q14-18 28-2 12-16 30-4" stroke-width="5"/><path class="gull g2" d="M1450 400q22-26 42-2 18-26 44-6"/></g>
 </svg>
 <header><h1>Countdown zum Ostsee-Urlaub!</h1></header>
-<p class="date">Donnerstag, 7. Januar 2027 auf Rügen</p>
+<p class="ask">Wann passt euch Rügen am besten?</p>
+<p class="date">Bitte entscheidet euch bis Donnerstag, 7. Januar 2027. Erst danach buchen wir.</p>
 <div id="timer" role="timer">
 <div><b id="d">–</b><span>Tage</span></div><div><b id="h">–</b><span>Stunden</span></div><div><b id="m">–</b><span>Minuten</span></div><div><b id="s">–</b><span>Sekunden</span></div>
 </div>
-<p id="done" hidden>Es ist so weit: Ab an die Ostsee!</p>
+<p id="done" hidden>Die Zeit ist um! Habt ihr euren Termin? Dann buchen wir jetzt.</p>
 </main>
 <script>
 {
-// 7. Januar 2027, 0:00 Uhr deutscher Zeit
-const end=Date.parse('2027-01-07T00:00:00+01:00'),$=i=>document.getElementById(i);
+// Ende des 7. Januar 2027 (24:00 Uhr) deutscher Zeit
+const end=Date.parse('2027-01-08T00:00:00+01:00'),$=i=>document.getElementById(i);
 const unit={d:['Tag','Tage'],h:['Stunde','Stunden'],m:['Minute','Minuten'],s:['Sekunde','Sekunden']};
 const tick=()=>{
   const left=end-Date.now(),over=left<=0;
-  $('timer').hidden=over;$('done').hidden=!over;
+  $('timer').hidden=over;$('done').hidden=!over;document.querySelector('.date').hidden=over;
   if(over)return;
   const t=Math.ceil(left/1000),v={d:Math.floor(t/86400),h:Math.floor(t/3600)%24,m:Math.floor(t/60)%60,s:t%60};
   for(const k in v){$(k).textContent=k==='d'?v[k]:String(v[k]).padStart(2,'0');$(k).nextElementSibling.textContent=unit[k][v[k]===1?0:1]}
